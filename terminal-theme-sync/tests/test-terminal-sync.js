@@ -196,7 +196,7 @@ function main() {
     // Only list shell versions that have actually been tested; EGO rejects
     // untested claims, so widen this deliberately when a new release is tested.
     check(metadata.shell_version ?? metadata['shell-version'],
-        ['50'],
+        ['50', '51'],
         'metadata declares the supported shell versions');
 
     // Adw.PreferencesPage.add() only accepts Adw.PreferencesGroup. prefs.js
