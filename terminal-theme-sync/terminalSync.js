@@ -58,9 +58,6 @@ const HEX_COLOR_PATTERN = /^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/;
 
 /** Whether a string is a color GNOME Terminal / GdkRGBA can parse. */
 export function isValidTerminalColor(value) {
-    if (typeof value !== 'string')
-        return false;
-
     if (HEX_COLOR_PATTERN.test(value))
         return true;
 
@@ -145,13 +142,8 @@ export class TerminalThemeSync {
     }
 
     stop() {
-        for (const [object, handlerId] of this._connections) {
-            try {
-                object.disconnect(handlerId);
-            } catch {
-                // The object may already be gone; nothing to clean up.
-            }
-        }
+        for (const [object, handlerId] of this._connections)
+            object.disconnect(handlerId);
 
         this._connections = [];
         this._started = false;
@@ -366,9 +358,6 @@ export class TerminalThemeSync {
     }
 
     _connect(object, signal, callback) {
-        if (!object || typeof object.connect !== 'function')
-            return;
-
         const handlerId = object.connect(signal, callback);
         this._connections.push([object, handlerId]);
     }
